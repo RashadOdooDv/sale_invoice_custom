@@ -1,0 +1,56 @@
+<odoo>
+  <!-- Payment Type in Invoice Header -->
+  <template id="report_invoice_document_inherit_payment_type" inherit_id="account.report_invoice_document">
+    <xpath expr="//div[contains(@class,'row')]" position="inside">
+      <p><strong>Payment Type:</strong>
+        <span t-esc="o.sale_id.payment_type_label or (o.sale_id.payment_type and dict(o.sale_id._fields['payment_type'].selection).get(o.sale_id.payment_type)) or o.sale_id.payment_type or ''"/>
+      </p>
+    </xpath>
+  </template>
+
+  <!-- Add Serial, Barcode, Packaging, Packaging Qty -->
+  <template id="report_invoice_document_inherit_lines" inherit_id="account.report_invoice_document">
+    <!-- Table headers -->
+    <xpath expr="//table//thead/tr" position="inside">
+      <th>Serial</th>
+      <th>Barcode</th>
+      <th>Packaging</th>
+      <th>Packaging Qty</th>
+    </xpath>
+
+    <!-- Add columns inside each invoice line -->
+    <xpath expr="//t[@t-foreach='lines' and @t-as='line']" position="inside">
+      <t t-set="idx" t-value="(idx or 0) + 1"/>
+      <!-- Serial -->
+      <td><span t-esc="idx"/></td>
+      <!-- Barcode -->
+      <td>
+        <span t-esc="(line.product_id and (line.product_id.barcode or (line.product_id.product_tmpl_id and line.product_id.product_tmpl_id.barcode))) or ''"/>
+      </td>
+      <!-- Packaging -->
+      <td>
+        <t t-if="line.product_packaging_id">
+          <span t-esc="line.product_packaging_id.name"/>
+        </t>
+        <t t-elif="line.sale_line_ids and line.sale_line_ids[0].product_packaging_id">
+          <span t-esc="line.sale_line_ids[0].product_packaging_id.name"/>
+        </t>
+        <t t-else="">
+          <span t-esc="''"/>
+        </t>
+      </td>
+      <!-- Packaging Qty -->
+      <td>
+        <t t-if="line.product_packaging_qty">
+          <span t-esc="line.product_packaging_qty"/>
+        </t>
+        <t t-elif="line.sale_line_ids and line.sale_line_ids[0].product_packaging_qty">
+          <span t-esc="line.sale_line_ids[0].product_packaging_qty"/>
+        </t>
+        <t t-else="">
+          <span t-esc="''"/>
+        </t>
+      </td>
+    </xpath>
+  </template>
+</odoo>

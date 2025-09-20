@@ -1,0 +1,14 @@
+sale_invoice_custom/
+├─ __init__.py
+├─ __manifest__.py
+├─ models/
+│  ├─ __init__.py
+│  ├─ sale_order.py
+│  ├─ sale_order_line.py
+│  ├─ account_move.py
+│  └─ account_move_line.py
+├─ views/
+│  ├─ sale_order_view.xml
+│  └─ account_move_view.xml
+└─ reports/
+   └─ invoice_report.xml
